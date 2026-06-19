@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tree-opti"
+version = "0.1.0"
+description = "Santa 2025 tree packing — Lane A medalist loop reproduction"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "shapely>=2.0",
+    "scipy>=1.11",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+physics = ["pymunk>=6.5"]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tree_opti*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "sparrow: requires vendored Sparrow binary",
+    "integration: requires vendor binaries",
+]
